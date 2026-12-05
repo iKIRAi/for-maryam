@@ -61,7 +61,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .nav i{width:5px;height:5px;border-radius:3px;background:#fff6;transition:height .3s,background .3s}
 .nav button[aria-current=true] i{height:16px;background:#fff}
 .player{position:fixed;z-index:6;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:80px;border-radius:12px;overflow:hidden;background:#121212}
-.player iframe{display:block;width:100%;height:80px;border:0}
+.player iframe{display:block;width:100%;height:80px;border:0;color-scheme:normal;background:transparent}
 .song{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#ffd0da}
 @media(min-width:900px){.code{font-size:12px;padding-left:5vw;right:50%}}
 </style>
@@ -70,6 +70,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <button class="gate" id="gate"><span class="env">💌</span><b>Open this Maryam &lt;3</b></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="player"><div id="spot"></div></div>
+<audio id="aud" loop preload="auto" playsinline></audio>
 
 <main id="feed">
 <section class="reel" id="heart" data-title="I love you, in 20 languages">
@@ -306,8 +307,10 @@ function setSong(id){const t=SONG[id];if(!t||t===curSong)return;curSong=t;
   if(ctrl){ctrl.loadUri('spotify:track:'+t);if(playing)setTimeout(()=>ctrl.play(),400)}
   else{const f=$('#spot iframe')||document.createElement('iframe');f.allow='autoplay; clipboard-write; encrypted-media';f.loading='lazy';f.src=`https://open.spotify.com/embed/track/${t}?theme=0`;if(!f.parentNode)$('#spot').append(f)}}
 window.onSpotifyIframeApiReady=api=>{const id=active?active.el.id:order[0];$('#spot').innerHTML='<div id="spotEl"></div>';curSong=SONG[id];
-  api.createController($('#spotEl'),{uri:'spotify:track:'+curSong,width:'100%',height:80,theme:'dark'},c=>{ctrl=c;c.addListener('playback_update',e=>{playing=!e.data.isPaused})})};
+  api.createController($('#spotEl'),{uri:'spotify:track:'+curSong,width:'100%',height:80,theme:'dark'},c=>{ctrl=c;c.addListener('playback_update',e=>{playing=!e.data.isPaused;if(playing)aud.pause()})})};
 setSong(order0());
+const PREV={heart:'https://p.scdn.co/mp3-preview/355935947689f408e343a71c1bf38730ba2ec2b5',lily:'https://p.scdn.co/mp3-preview/bcc17f30841d6fbf3cd7954c3e3cf669f11b6a21',tree:'https://p.scdn.co/mp3-preview/a0c4f9bdaf228a41830f5906f6c15b36b1b6d638',bouquet:'https://p.scdn.co/mp3-preview/4c725ed45c535444fded71908c0a69120cbbfc89'};
+const aud=$('#aud');aud.src=PREV[order0()];
 
 const scenes={heart:Heart,lily:Lily,tree:Tree,bouquet:Bouquet},order=Object.keys(scenes).filter(id=>document.getElementById(id));
 order.forEach(id=>{const el=$('#'+id),sc=scenes[id];sc.el=el;sc.cv=$('canvas',el);sc.ctx=sc.cv.getContext('2d');sc.pre=$('.code',el);sc.big=$('.big',el)});
@@ -345,7 +348,7 @@ let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(a
 
 const first=location.hash.slice(1);
 if(scenes[first])requestAnimationFrame(()=>{scenes[first].el.scrollIntoView();activate(first)});else activate(order[0]);
-$('#gate').addEventListener('click',()=>{opened=true;$('#gate').classList.add('hide');if(active)start(active);try{ctrl&&ctrl.play()}catch(e){}});
+$('#gate').addEventListener('click',()=>{aud.play().catch(()=>{});opened=true;$('#gate').classList.add('hide');if(active)start(active);});
 raf=requestAnimationFrame(loop);
 }
 </script>
