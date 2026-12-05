@@ -5,16 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>For Maryam 💌</title>
 <meta property="og:title" content="For Maryam 💌">
-<meta property="og:description" content="Ameen made something for you. Tap to open.">
+<meta property="og:description" content="Open this Maryam &lt;3">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: late-night creative-coding reel, quiet and glowing
-   IDEA: a vertical reel feed — each post is a sketch that draws itself while its code types behind it
-   PICTURE: full-screen canvas per post: word-heart, particle lily, ASCII tree, particle bouquet
-   COLOUR and TYPE: black ground, each piece brings its own colour; Oswald captions, JetBrains Mono code
-   LAYOUT: one post per screen, swipe up, caption bottom-left, actions on the right */
 :root{--pb:92px;color-scheme:dark;--bg:#000;--ink:#f4f4f6;--dim:#9a9aa6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -35,7 +30,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .top b{font:600 20px/1 Oswald,sans-serif;letter-spacing:.02em}
 .top em{display:block;font-style:normal;font-size:13px;color:var(--dim);margin-top:3px}
 .top span{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
-.cap{position:absolute;left:16px;right:84px;bottom:calc(var(--pb) + 14px + env(safe-area-inset-bottom));z-index:2;text-shadow:0 1px 8px #000}
+.cap{display:none;position:absolute;left:16px;right:84px;bottom:calc(var(--pb) + 14px + env(safe-area-inset-bottom));z-index:2;text-shadow:0 1px 8px #000}
 .cap h2{margin:0 0 4px;font:600 22px/1.15 Oswald,sans-serif}
 .cap p{margin:0;font-size:15px;color:#d5d5dc}
 .side{position:absolute;right:12px;bottom:calc(var(--pb) + 18px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;gap:14px;align-items:center}
@@ -45,7 +40,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .side small{font-size:11px;color:#ddd;margin-top:-10px}
 .big{position:absolute;left:0;right:0;top:auto;bottom:calc(var(--pb) + 140px + env(safe-area-inset-bottom));z-index:2;text-align:center;font:400 clamp(26px,7vw,40px)/1.15 Oswald,sans-serif;text-shadow:0 2px 14px #000;pointer-events:none;opacity:0;transition:opacity 1.2s}
 .big.on{opacity:1}
-.chips{position:absolute;left:0;right:0;top:calc(58px + env(safe-area-inset-top));z-index:3;display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.chips{display:none!important;position:absolute;left:0;right:0;top:calc(58px + env(safe-area-inset-top));z-index:3;display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid #ffffff38;background:#0009;font-size:15px}
 .chips button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
@@ -70,30 +65,30 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .song{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#ffd0da}
 @media(min-width:900px){.code{font-size:12px;padding-left:5vw;right:50%}}
 </style>
-<div class="top"><div><b>For Maryam</b><em>from your Ameen</em></div><span id="count" hidden></span></div>
+<span id="count" hidden></span>
 <nav class="nav" id="nav" hidden></nav>
-<button class="gate" id="gate"><span class="env">💌</span><b>Open this Maryam &lt;3</b><small>from your Ameen · sound on</small></button>
+<button class="gate" id="gate"><span class="env">💌</span><b>Open this Maryam &lt;3</b></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="player"><div id="spot"></div></div>
 
 <main id="feed">
 <section class="reel" id="heart" data-title="I love you, in 20 languages">
   <pre class="code"></pre><canvas></canvas>
-  <div class="cap"><h2>Maryam, in every language</h2><p>"I love you" 20 different ways, all of them for you.</p><div class="song">♪ M. · Anıl Emre Daldal</div></div>
+  <div class="cap"><div class="song">♪ M. · Anıl Emre Daldal</div></div>
 </section>
 <section class="reel" id="lily" data-title="A lily made of points">
   <pre class="code"></pre><canvas></canvas>
   <div class="big">Who needs flowers?<br>I coded you one, Maryam.</div>
-  <div class="cap"><h2>A lily for Maryam</h2><p>14,000 points of light, from Ameen.</p><div class="song">♪ golden hour · JVKE</div></div>
+  <div class="cap"><div class="song">♪ golden hour · JVKE</div></div>
 </section>
 <section class="reel" id="tree" data-title="ASCII Christmas tree">
   <pre class="code"></pre><canvas></canvas>
-  <div class="cap"><h2>Merry Christmas, Maryam</h2><p>A tree built only from letters and symbols.</p><div class="song">♪ Snowman · Sia</div></div>
+  <div class="cap"><div class="song">♪ Snowman · Sia</div></div>
 </section>
 <section class="reel" id="bouquet" data-title="A bouquet grown from code">
   <pre class="code"></pre><canvas></canvas>
   <div class="chips" role="group" aria-label="Pick a flower"></div>
-  <div class="cap"><h2>A bouquet for Maryam</h2><p>With love, Ameen. Tap a flower to grow it.</p><div class="song">♪ Those Eyes · New West</div></div>
+  <div class="cap"><div class="song">♪ Those Eyes · New West</div></div>
 </section>
 </main>
 <script>{const w=(location.search.slice(1)||location.hash.slice(1)).split('&')[0];const ok=['heart','lily','tree','bouquet'].includes(w)?w:'heart';document.querySelectorAll('.reel').forEach(r=>{if(r.id!==ok)r.remove()})}</script>
@@ -105,16 +100,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pick=a=>a[(R()*a.length)|0];
 const gauss=()=>(R()+R()+R()-1.5)/1.5;
 
-/* ---------- side buttons ---------- */
 const ICON={replay:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',share:'<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/>'};
-document.querySelectorAll('.reel').forEach(r=>{
+[].forEach(r=>{
   const d=document.createElement('div');d.className='side';
   d.innerHTML=`<button data-a="replay" aria-label="Replay"><svg viewBox="0 0 24 24">${ICON.replay}</svg></button><small>Replay</small><button data-a="share" aria-label="Copy link"><svg viewBox="0 0 24 24">${ICON.share}</svg></button><small>Share</small>`;
   r.append(d);
 });
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),1600)};
 
-/* ---------- point-cloud renderer (lily + bouquet) ---------- */
 class Cloud{
   constructor(){this.m=new Map();this.n=0}
   add(x,y,z,c,t){let a=this.m.get(c);if(!a)this.m.set(c,a=[]);a.push(x,y,z,t);this.n++}
@@ -128,7 +121,6 @@ class Cloud{
         ctx.fillRect(o.cx+x1*f*o.S-s/2,o.cy-y2*f*o.S-s/2,s,s)}}
   }
 }
-// transform helper: scale, face-tilt (about x), lean (about z), translate, time offset
 const xf=(cl,{s=1,rx=0,rz=0,dx=0,dy=0,dz=0,dt=0}={})=>(x,y,z,c,t)=>{
   x*=s;y*=s;z*=s;
   let y1=y*Math.cos(rx)-z*Math.sin(rx),z1=y*Math.sin(rx)+z*Math.cos(rx);
@@ -142,7 +134,6 @@ function leaf(add,x,y,ang,len,t0,q=1){
   for(let i=0;i<220*q;i++){const u=R(),w=(R()*2-1)*.07*Math.sin(Math.PI*Math.pow(u,.7)),c=Math.cos(ang),s=Math.sin(ang);
     const lx=u*len,ly=w-.15*len*u*u;add(x+lx*c-ly*s,y+lx*s+ly*c,w*.6,pick(GREEN),t0+u*.6)}}
 
-/* ---------- flower heads (unit space, facing +y) ---------- */
 const F={
   lily(add,q=1){
     const P=['#6d0a35','#ad1457','#d81b60','#ec407a','#f48fb1','#fce4ec'];
@@ -187,7 +178,6 @@ const F={
   }
 };
 
-/* ---------- scene: word heart ---------- */
 const LOVE=['I love you','Te amo','Je t’aime','Ich liebe dich','Ti amo','Я тебя люблю','我爱你','愛してる','사랑해','أحبك','मैं तुमसे प्यार करता हूँ','Seni seviyorum','Ik hou van jou','Jag älskar dig','Kocham cię','Σ’ αγαπώ','Aku cinta kamu','Anh yêu em','Mahal kita','ฉันรักเธอ'];
 const heartPt=t=>[16*Math.sin(t)**3,13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)];
 const Heart={build:8.5,
@@ -220,7 +210,6 @@ const phrases = [\n  "I love you", "Te amo", "Je t'aime", "Ich liebe dich",\n  "
   }
 };
 
-/* ---------- scene: particle lily ---------- */
 const Lily={build:6.5,
   code:`// a lily for Maryam
 const petals = [];\nfor (let p = 0; p < 6; p++) {\n  const phi = p * TAU / 6, inner = p % 2;\n  for (let i = 0; i < 2000; i++) {\n    const u = rand(), v = rand() * 2 - 1;\n    const w = 0.3 * Math.sin(Math.PI * u ** 0.7);\n    // rises, then curls back like a real lily\n    const h = 1.1 * u - 1.25 * u * u + 0.06 * v * v;\n    petals.push(point(u * cos(phi) - v * w * sin(phi), h,\n                      u * sin(phi) + v * w * cos(phi),\n                      shade(u, v), /* appears at */ 0.6 + u * 3));\n  }\n}\naddStamens(6, { anther: "#e07b2a" });\naddStem(head, { leaves: 3 });\n\nfunction draw(time) {\n  for (const p of points) {\n    if (p.t > time) continue;\n    const [x, y, z] = rotateY(p, sway(time));\n    const f = 3 / (3 - z);           // perspective\n    ctx.fillRect(cx + x * f * S, cy - y * f * S, f, f);\n  }\n}`,
@@ -237,7 +226,6 @@ const petals = [];\nfor (let p = 0; p < 6; p++) {\n  const phi = p * TAU / 6, in
   }
 };
 
-/* ---------- scene: ASCII tree ---------- */
 const TC=['#103a1a','#1d5c2a','#2f8a3c','#64c257','#eaf2ff','#f5c542','#e3343f','#3d6dff','#7a4a2a','#ffe680','#ff9a3c','#9fb0c8'];
 const RAMP=' .:-=+*#%@';
 const Tree={build:9,
@@ -289,7 +277,6 @@ const Tree={build:9,
   }
 };
 
-/* ---------- scene: bouquet ---------- */
 const KINDS=[['bouquet','Bouquet'],['rose','Rose'],['lavender','Lavender'],['bottlebrush','Bottlebrush'],['sunflower','Sunflower'],['lily','Lily']];
 const Bouquet={build:6,kind:'bouquet',auto:false,
   code:`// for Maryam, with love, Ameen
@@ -312,7 +299,6 @@ const garden = { rose, lavender, bottlebrush, sunflower, lily };\n\nfunction ros
 function add3(c,x,y,z,col,t){c.add(x,y,z,col,t)}
 
 
-/* ---------- music (Spotify) ---------- */
 const order0=()=>['heart','lily','tree','bouquet'].find(id=>document.getElementById(id));
 const SONG={heart:'6wfb4nI2Vih263JqC8WSoW',lily:'4yNk9iz9WVJikRFle3XEvn',tree:'7uoFMmxln0GPXQ0AcCBXRq',bouquet:'50x1Ic8CaXkYNvjmxe3WXy'};
 let ctrl=null,playing=false,curSong=null;
@@ -323,7 +309,6 @@ window.onSpotifyIframeApiReady=api=>{const id=active?active.el.id:order[0];$('#s
   api.createController($('#spotEl'),{uri:'spotify:track:'+curSong,width:'100%',height:80,theme:'dark'},c=>{ctrl=c;c.addListener('playback_update',e=>{playing=!e.data.isPaused})})};
 setSong(order0());
 
-/* ---------- engine ---------- */
 const scenes={heart:Heart,lily:Lily,tree:Tree,bouquet:Bouquet},order=Object.keys(scenes).filter(id=>document.getElementById(id));
 order.forEach(id=>{const el=$('#'+id),sc=scenes[id];sc.el=el;sc.cv=$('canvas',el);sc.ctx=sc.cv.getContext('2d');sc.pre=$('.code',el);sc.big=$('.big',el)});
 let active=null,last=0,raf=0;
