@@ -350,6 +350,7 @@ const first=location.hash.slice(1);
 if(scenes[first])requestAnimationFrame(()=>{scenes[first].el.scrollIntoView();activate(first)});else activate(order[0]);
 $('#gate').addEventListener('click',()=>{aud.play().catch(()=>{});opened=true;$('#gate').classList.add('hide');if(active)start(active);});
 raf=requestAnimationFrame(loop);
+aud.play().then(()=>{if(!opened)$('#gate').click()}).catch(()=>{});
 }
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
