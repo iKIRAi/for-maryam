@@ -309,8 +309,10 @@ function setSong(id){const t=SONG[id];if(!t||t===curSong)return;curSong=t;
 window.onSpotifyIframeApiReady=api=>{const id=active?active.el.id:order[0];$('#spot').innerHTML='<div id="spotEl"></div>';curSong=SONG[id];
   api.createController($('#spotEl'),{uri:'spotify:track:'+curSong,width:'100%',height:80,theme:'dark'},c=>{ctrl=c;c.addListener('playback_update',e=>{playing=!e.data.isPaused;if(playing)aud.pause()})})};
 setSong(order0());
-const PREV={heart:'m-clip.mp3',lily:'https://p.scdn.co/mp3-preview/bcc17f30841d6fbf3cd7954c3e3cf669f11b6a21',tree:'https://p.scdn.co/mp3-preview/a0c4f9bdaf228a41830f5906f6c15b36b1b6d638',bouquet:'https://p.scdn.co/mp3-preview/4c725ed45c535444fded71908c0a69120cbbfc89'};
+const PREV={heart:'An%C4%B1l%20Emre%20Adal-%20M.%20(English%20Lyrics).mp3',lily:'https://p.scdn.co/mp3-preview/bcc17f30841d6fbf3cd7954c3e3cf669f11b6a21',tree:'https://p.scdn.co/mp3-preview/a0c4f9bdaf228a41830f5906f6c15b36b1b6d638',bouquet:'https://p.scdn.co/mp3-preview/4c725ed45c535444fded71908c0a69120cbbfc89'};
 const aud=$('#aud');aud.src=PREV[order0()];
+const SEG=order0()==='heart'?[76.6,121.6]:null;
+if(SEG){aud.loop=false;aud.addEventListener('loadedmetadata',()=>{aud.currentTime=SEG[0]});aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=SEG[1]||aud.currentTime<SEG[0]-1)aud.currentTime=SEG[0]});aud.addEventListener('ended',()=>{aud.currentTime=SEG[0];aud.play()})}
 if(order0()==='heart')document.querySelector('.player').style.display='none';
 
 const scenes={heart:Heart,lily:Lily,tree:Tree,bouquet:Bouquet},order=Object.keys(scenes).filter(id=>document.getElementById(id));
