@@ -56,7 +56,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .gate .env{transform:none}
 .gate{position:fixed;inset:0;z-index:20;border:0;background:radial-gradient(circle at 50% 42%,#3a0a18,#000 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;transition:opacity .6s}
 .gate .env{font-size:64px;animation:float 1.8s ease-in-out infinite;display:block}
-.gate b{font:600 44px/1 Oswald,sans-serif;letter-spacing:.02em}
+.gate b{font:600 clamp(30px,9vw,44px)/1.1 Oswald,sans-serif;letter-spacing:.02em;text-wrap:balance}
 .gate small{font-size:16px;color:#ffd0da;line-height:1.5}
 .gate.hide{opacity:0;pointer-events:none}
 .toast{position:fixed;z-index:9;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:#000;padding:8px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -72,7 +72,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
 <div class="top"><div><b>For Maryam</b><em>from your Ameen</em></div><span id="count" hidden></span></div>
 <nav class="nav" id="nav" hidden></nav>
-<button class="gate" id="gate"><span class="env">💌</span><b>Maryam</b><small>Ameen made something for you.<br>Tap to open, with sound on.</small></button>
+<button class="gate" id="gate"><span class="env">💌</span><b>Open this Maryam &lt;3</b><small>from your Ameen · sound on</small></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="player"><div id="spot"></div></div>
 
